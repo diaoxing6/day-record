@@ -1,0 +1,266 @@
+/* Scriptable hosts the same diary in a separate, touch-first view. */
+body.phone {
+  -webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+          env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+body.phone #little-day {
+  --gutter:clamp(10px,3.35vw,18px);
+  box-sizing:border-box;
+  width:100%;
+  max-width:860px;
+  padding:0 var(--gutter) 14px;
+  font-size:15px;
+}
+body.phone #little-day button {
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+body.phone #little-day button:active:not(:disabled) { opacity:.74; }
+body.phone #little-day #ld-files,
+body.phone #little-day [data-action=files] { display:none; }
+body.phone #little-day .ld-head { padding:7px 2px 12px; }
+body.phone #little-day h2 { font-size:20px; font-weight:670; gap:8px; }
+body.phone #little-day h2 svg { width:31px; height:31px; }
+body.phone #little-day .tools { justify-self:end; }
+body.phone #little-day #ld-cloud {
+  min-height:44px;
+  min-width:52px;
+  max-width:100%;
+  padding:0 5px;
+  font-size:14px;
+  font-weight:550;
+  color:var(--main);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body.phone #little-day .ld-period { padding:3px; margin:0; border-radius:14px; }
+body.phone #little-day .ld-period button {
+  min-height:44px;
+  font-size:15px;
+  border-radius:11px;
+  padding:0 13px;
+}
+body.phone #little-day .ld-panel { padding:14px var(--gutter); border-radius:19px; }
+body.phone #little-day #ld-editor,body.phone #little-day #ld-report { margin-top:12px; }
+body.phone #little-day .ld-summary { padding-top:9px; }
+body.phone #little-day .ld-toolbar { gap:4px 7px; margin:0; }
+body.phone #little-day .ld-nav { position:relative; }
+body.phone #little-day .ld-nav>button,
+body.phone #little-day .picker-nav button { width:44px; height:44px; min-width:44px; }
+body.phone #little-day .ld-nav>button svg { width:20px; height:20px; }
+body.phone #little-day .date-menu { position:static; min-width:0; }
+body.phone #little-day .ld-nav .ld-date {
+  min-height:44px;
+  padding:0 4px;
+  max-width:100%;
+  white-space:normal;
+  font-size:16px;
+  gap:7px;
+}
+body.phone #little-day #ld-day { text-wrap:balance; }
+body.phone #little-day #ld-day span { white-space:nowrap; font-size:13px; }
+body.phone #little-day #ld-picker {
+  width:min(340px,calc(100vw - 34px));
+  padding:8px;
+  top:calc(100% + 3px);
+  left:0;
+  border-radius:18px;
+  box-shadow:0 8px 32px rgba(10,30,30,.2);
+}
+body.phone #little-day .picker-grid { gap:2px; grid-template-columns:repeat(7,minmax(0,1fr)); }
+body.phone #little-day .picker-grid button {
+  width:100%;
+  height:43px;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:auto;
+  font-size:15px;
+}
+body.phone #little-day .back-today { height:44px; margin-top:3px; font-size:15px; }
+body.phone #little-day #ld-view,
+body.phone #little-day #ld-now,
+body.phone #little-day .sleep-quick,
+body.phone #little-day #ld-failed button,
+body.phone #little-day #ld-edit button { min-height:44px; font-size:14px; }
+body.phone #little-day .ld-graphic { min-width:0; }
+body.phone #little-day .ld-dial { width:min(100%,230px); }
+body.phone #little-day .ld-center { gap:4px; }
+body.phone #little-day .empty { padding:0; }
+body.phone #little-day .empty p { margin:6px 0 12px; line-height:1.6; }
+body.phone #little-day .ld-row { font-size:14px; }
+body.phone #little-day .ld-item { grid-template-columns:minmax(0,1fr) auto 44px; gap:2px 6px; padding:10px 0; }
+body.phone #little-day .ld-item .ld-range {
+  grid-column:1/3;
+  grid-row:2;
+  padding-left:33px;
+  color:var(--muted);
+  font-size:13px;
+}
+body.phone #little-day .ld-item .ld-ico { width:25px; height:25px; }
+body.phone #little-day .ld-item button { grid-column:3; grid-row:1/3; min-height:44px; min-width:44px; }
+body.phone #little-day .ld-item .ld-sum { font-size:14px; }
+body.phone #little-day #ld-editor { scroll-margin-block:10px; }
+body.phone #little-day #ld-editor>.ld-line { flex-wrap:wrap; gap:3px 10px; }
+body.phone #little-day #ld-duration { color:var(--main); font-weight:550; }
+body.phone #little-day .ld-fields input {
+  min-width:0;
+  max-width:100%;
+  height:48px;
+  font-size:16px;
+  border-radius:12px;
+}
+body.phone #little-day .ld-fields input[type=time] {
+  -webkit-appearance:none;
+  padding:0 6px;
+  text-align:center;
+  font-size:18px;
+  font-weight:550;
+  letter-spacing:0;
+}
+body.phone #little-day input[type=time]::-webkit-date-and-time-value {
+  text-align:center;
+  min-height:1.3em;
+  line-height:1.3;
+  margin:0;
+}
+body.phone #little-day .ld-arrow { height:48px; }
+body.phone #little-day #ld-save { height:48px; font-size:16px; border-radius:12px; }
+body.phone #little-day #ld-picks { margin-top:13px; gap:7px; }
+body.phone #little-day #ld-picks button {
+  min-height:44px;
+  font-size:14px;
+  padding:6px 8px;
+  border-radius:13px;
+  gap:5px;
+}
+body.phone #little-day #ld-picks button span { min-width:0; }
+body.phone #little-day #ld-picks button svg { width:17px; height:17px; }
+body.phone #little-day #ld-night {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 10px;
+}
+body.phone #little-day #ld-night button { min-height:44px; min-width:44px; }
+body.phone #little-day #ld-tip { line-height:1.55; margin-top:11px; font-size:13px; }
+body.phone #little-day #ld-note,body.phone #little-day #ld-error { font-size:14px; }
+body.phone #little-day .ld-day-row { min-height:48px; }
+body.phone #little-day .ld-cell { min-height:49px; }
+body.phone #little-day .ld-cell .ld-date-number { font-size:15px; }
+body.phone #little-day .ld-result { min-height:44px; }
+body.phone #little-day .ld-result:first-child { min-height:29px; }
+body.phone #little-day footer {
+  flex-wrap:wrap;
+  margin:13px 4px 3px;
+  gap:4px 10px;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+body.phone #little-day footer span { min-width:0; }
+body.phone #little-day footer span:last-child { margin-left:auto; }
+
+/* Use the content width so landscape notches never steal a form column. */
+@container (max-width:620px) {
+  body.phone #little-day .ld-head { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; }
+  body.phone #little-day .ld-period { grid-column:1/-1; grid-row:2; }
+  body.phone #little-day .ld-period button { flex:1; min-width:0; }
+  body.phone #little-day .ld-nav { width:100%; gap:2px; justify-content:space-between; }
+  body.phone #little-day .ld-nav>button { color:var(--main); }
+  body.phone #little-day .ld-nav .ld-date { width:100%; }
+  body.phone #little-day #ld-picker {
+    left:50%;
+    transform:translateX(-50%);
+    width:min(352px,calc(100% + 16px));
+  }
+  body.phone #little-day .ld-toolbar { gap:1px 5px; }
+  body.phone #little-day #ld-view { padding:0 9px; }
+  body.phone #little-day #ld-view.ld-new { padding:0 13px; }
+  body.phone #little-day #ld-dashboard {
+    display:grid;
+    grid-template-columns:minmax(0,44fr) minmax(0,56fr);
+    gap:14px;
+    align-items:center;
+    padding:8px 0 2px;
+  }
+  body.phone #little-day .ld-dial { width:min(100%,202px); }
+  body.phone #little-day .ld-face text { font-size:18px; }
+  body.phone #little-day .ld-center { font-size:clamp(11px,3.2cqi,13px); line-height:1.15; }
+  body.phone #little-day #ld-total { font-size:clamp(10px,2.9cqi,13px); white-space:nowrap; }
+  body.phone #little-day #ld-total em { font-size:clamp(16px,4.65cqi,23px); margin:0 1px; }
+  body.phone #little-day .empty h3 { font-size:16px; }
+  body.phone #little-day .empty p { font-size:13px; line-height:1.55; margin:6px 0 9px; }
+  body.phone #little-day .sleep-quick { padding:0 9px; gap:5px; font-size:13px; }
+  body.phone #little-day .ld-fields {
+    grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);
+    gap:12px 9px;
+  }
+  body.phone #little-day .ld-name { grid-row:2; grid-column:1/3; }
+  body.phone #little-day #ld-save { grid-row:2; grid-column:3; }
+  body.phone #little-day #ld-picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body.phone #little-day .ld-calendar { gap:4px; }
+  body.phone #little-day .ld-cell { padding:5px 4px; }
+  body.phone #little-day .ld-result { grid-template-columns:minmax(0,1fr) 1.17fr 1fr; font-size:14px; }
+  body.phone #little-day .ld-short { display:inline; }
+  body.phone #little-day .ld-long { display:none; }
+}
+
+@container (max-width:460px) {
+  body.phone #little-day .ld-row {
+    display:grid;
+    grid-template-columns:25px minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    gap:1px 7px;
+    align-content:center;
+    min-height:47px;
+    font-size:13px;
+    line-height:1.32;
+  }
+  body.phone #little-day .ld-row .ld-ico { grid-column:1; grid-row:1/3; }
+  body.phone #little-day .ld-row .ld-cat { grid-column:2/-1; }
+  body.phone #little-day .ld-row .ld-cat:has(+ .ld-count) { grid-column:2; }
+  body.phone #little-day .ld-row .ld-count { grid-column:3; text-align:right; }
+  body.phone #little-day .ld-row .ld-sum { grid-column:2/-1; grid-row:2; margin:0; font-size:14px; }
+  body.phone #little-day .ld-emptyrow { margin-top:3px; padding-top:8px; }
+  body.phone #little-day .ld-day-row { grid-template-columns:35px minmax(0,1fr) 72px; gap:9px; }
+  body.phone #little-day .ld-day-row svg { display:none; }
+  body.phone #little-day .ld-weekday { flex-direction:column; gap:1px; }
+  body.phone #little-day .ld-total-day { font-size:13px; }
+  body.phone #little-day .ld-result { gap:4px; }
+}
+@container (max-width:355px) {
+  body.phone #little-day .ld-nav .ld-date { font-size:14px; padding:0; gap:4px; }
+  body.phone #little-day .ld-date .dateicon { display:none; }
+  body.phone #little-day #ld-day span { font-size:12px; margin-left:4px; }
+  body.phone #little-day #ld-dashboard { gap:10px; }
+  body.phone #little-day .ld-center { font-size:11px; }
+  body.phone #little-day #ld-total { font-size:10px; }
+  body.phone #little-day #ld-total em { font-size:15px; }
+  body.phone #little-day .ld-result { font-size:13px; }
+  body.phone #little-day .ld-result .ld-ico { width:10px; height:10px; border-radius:50%; background:var(--cat); }
+  body.phone #little-day .ld-result .ld-ico svg { display:none; }
+  body.phone #little-day .ld-calendar { gap:3px; }
+  body.phone #little-day .ld-fields input[type=time] { font-size:16px; padding:0 3px; }
+  body.phone #little-day #ld-picks button { padding:5px 3px; font-size:13px; gap:4px; }
+  body.phone #little-day #ld-report>.ld-line { flex-wrap:wrap; gap:3px 7px; }
+}
+@container (max-width:320px) {
+  body.phone #little-day .ld-nav .ld-date { font-size:13px; }
+  body.phone #little-day #ld-dashboard { grid-template-columns:minmax(0,1fr); gap:12px; }
+  body.phone #little-day .ld-dial { width:min(100%,165px); }
+  body.phone #little-day #ld-total { font-size:12px; }
+  body.phone #little-day #ld-total em { font-size:18px; }
+  body.phone #little-day #ld-breakdown { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 6px; }
+  body.phone #little-day #ld-breakdown .empty { grid-column:1/-1; text-align:center; }
+  body.phone #little-day .ld-row { gap:1px 5px; grid-template-columns:17px minmax(0,1fr) auto; }
+  body.phone #little-day .ld-row .ld-ico { width:17px; height:22px; background:none; }
+  body.phone #little-day .ld-row .ld-sum { font-size:13px; }
+  body.phone #little-day .ld-emptyrow { margin:0; border:none; padding:4px 0; }
+  body.phone #little-day .ld-fields { column-gap:6px; }
+  body.phone #little-day .ld-fields input::placeholder { font-size:13px; }
+  body.phone #little-day .ld-result { font-size:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.phone #little-day button { transition:none; }
+}

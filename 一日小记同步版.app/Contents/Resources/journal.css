@@ -1,0 +1,330 @@
+
+  #little-day {
+    --bg:#f3f5f6;--paper:#fff;
+    --ink:#192e32;--muted:#637479;
+    --line:#e2e8e8;--edge:#d7dfdf;
+    --well:#e6ebed;--blank:#e8edee;
+    --main:#146963;--on:#fff;
+    --sun:#ffd36e;--warn:#ad4035;
+    --sleep:#8e8adf;--phone:#ed8970;
+    --work:#42afa1;--eat:#eeb450;
+    --sport:#73a5dc;--read:#a1be63;
+    --custom:#ce82b4;--alt:#7698a0;
+    color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:22px;
+    font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-variant-numeric:tabular-nums;padding:0 16px 16px;container-type:inline-size;
+    user-select:text;
+  }
+  #little-day * {box-sizing:border-box;letter-spacing:normal}
+  #little-day [hidden] {display:none!important}
+  #little-day :is(button,input) {font:inherit;color:inherit;margin:0;min-width:0}
+  #little-day button {appearance:none;background:none;border:0;border-radius:9px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.3;white-space:nowrap}
+  #little-day button:disabled {cursor:default;opacity:.5}
+  #little-day button:active:not(:disabled) {transform:translateY(1px)}
+  #little-day :is(h2,h3) {color:var(--ink);margin:0;font-size:16px;line-height:1.4;font-weight:650}
+  #little-day h2 {font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:.035em;white-space:nowrap}
+  #little-day svg:not(h2 svg):not(.ld-face) {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  #little-day .ld-head {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 2px}
+  #little-day .ld-nav {display:flex;align-items:center;gap:2px}
+  #little-day .ld-nav > button {width:32px;height:32px;color:var(--muted)}
+  #little-day .ld-date {position:relative;font-weight:600;display:flex;align-items:center;min-height:34px;padding:0 6px;white-space:nowrap;border-radius:7px}
+  #little-day #ld-day span {font-size:12px;color:var(--muted);font-weight:450;margin-left:7px}
+  #little-day .ld-date input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
+  #little-day .ld-date input::-webkit-calendar-picker-indicator {position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;cursor:pointer}
+  #little-day .ld-date:focus-within {outline:2px solid var(--main)}
+  #little-day .ld-switch {display:flex;background:var(--well);border-radius:11px;padding:3px;gap:2px}
+  #little-day .ld-switch button {font-size:13px;padding:0 11px;min-height:28px;color:var(--muted);border-radius:8px}
+  #little-day .ld-switch [aria-pressed=true] {color:var(--main);background:var(--paper);font-weight:600;box-shadow:0 1px 4px #132e3610}
+  #little-day .ld-panel {background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 4px #162f3103;border-radius:17px;padding:16px 21px 19px}
+  #little-day .ld-line {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+  #little-day .ld-link {color:var(--main);font-size:13px;font-weight:500;min-height:30px;padding:0 4px}
+  #little-day .ld-link svg {width:15px;height:15px}
+  #little-day #ld-dashboard {display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:5%;padding:9px 4px 0}
+  #little-day .ld-graphic {display:grid;place-items:center;position:relative}
+  #little-day .ld-dial {width:min(100%,252px);aspect-ratio:1}
+  #little-day .ld-face {display:block;width:100%;height:100%;overflow:visible}
+  #little-day .ld-center {position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3;color:var(--muted);font-size:13px}
+  #little-day #ld-total {font-size:14px;font-weight:500;color:var(--ink)}
+  #little-day #ld-total em {font-size:clamp(22px,4.3cqi,30px);font-weight:600;letter-spacing:-.035em;font-style:normal;margin:0 2px}
+  #little-day #ld-total em+em {margin-left:5px}
+  #little-day .ld-row {display:flex;align-items:center;gap:10px;min-height:41px;padding:4px 0}
+  #little-day .ld-ico {flex:none;display:inline-flex;justify-content:center;align-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--cat) 16%,var(--paper));color:color-mix(in srgb,var(--cat) 76%,var(--ink))}
+  #little-day .ld-cat {font-weight:500;overflow-wrap:anywhere;min-width:0}
+  #little-day .ld-count {font-size:12px;color:var(--muted);white-space:nowrap}
+  #little-day .ld-sum {margin-left:auto;font-weight:600;white-space:nowrap}
+  #little-day .ld-emptyrow {border-top:1px dashed var(--edge);margin-top:4px;padding:9px 0 0;color:var(--muted)}
+  #little-day .ld-emptyrow .ld-ico {background:var(--bg);color:var(--muted)}
+  #little-day .ld-emptyrow .ld-sum {font-weight:500}
+  #little-day .ld-no {color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+  #little-day #ld-history {padding-top:9px}
+  #little-day .ld-item {border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:114px 1fr auto 32px;align-items:center;gap:14px}
+  #little-day .ld-range {font-size:13px;text-align:left;white-space:nowrap}
+  #little-day .ld-item .ld-cat {display:flex;align-items:center;gap:8px}
+  #little-day .ld-item button {min-width:32px;min-height:32px;color:var(--muted)}
+  #little-day .ld-gap {color:var(--muted)}
+  #little-day .ld-item.ld-gap button {color:var(--main);background:var(--bg)}
+  #little-day .ld-entry {margin-top:12px}
+  #little-day #ld-duration {font-size:13px;color:var(--muted)}
+  #little-day .ld-fields {display:grid;align-items:end;grid-template-columns:minmax(111px,1fr) 16px minmax(111px,1fr) minmax(132px,1.6fr) minmax(110px,1.02fr);gap:10px;margin-top:10px}
+  #little-day .ld-fields label {display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+  #little-day #ld-next {font-size:12px;color:var(--main);font-weight:550}
+  #little-day .ld-fields input {border-radius:10px;background:var(--paper);border:1px solid var(--edge);width:100%;height:42px;line-height:normal;padding:0 11px;font-size:15px;color:var(--ink)}
+  #little-day .ld-fields input[type=time] {font-size:16px;font-weight:500;padding:0 7px 0 10px}
+  #little-day input[type=time]::-webkit-calendar-picker-indicator {opacity:.55;cursor:pointer;margin:0;padding:0}
+  #little-day input::placeholder {color:var(--muted);font-size:14px}
+  #little-day .ld-arrow {align-self:end;height:42px;display:grid;place-items:center;color:var(--muted)}
+  #little-day .ld-save {height:42px;background:var(--main);color:var(--on);font-size:14px;font-weight:600;border-radius:10px;gap:4px}
+  #little-day #ld-picks {display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  #little-day #ld-picks button {font-size:13px;padding:6px 11px;min-height:32px;gap:6px;background:var(--bg);border:1px solid transparent;border-radius:20px}
+  #little-day #ld-picks button[aria-pressed=true] {background:color-mix(in srgb,var(--cat) 12%,var(--paper));border-color:var(--cat);font-weight:550}
+  #little-day #ld-picks button svg {width:15px;height:15px;stroke-width:1.9;color:color-mix(in srgb,var(--cat) 74%,var(--ink))}
+  #little-day #ld-picks button span {overflow-wrap:anywhere;white-space:normal}
+  #little-day #ld-picks button {max-width:100%}
+  #little-day .ld-edit {display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:13px}
+  #little-day .ld-edit button {min-height:32px;color:var(--main)}
+  #little-day #ld-delete,#little-day #ld-error {color:var(--warn)}
+  #little-day #ld-error,#little-day #ld-note {margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+  #little-day #ld-note {color:var(--main)}
+  #little-day #ld-dashboard.ld-linear {display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  #little-day .ld-linear .ld-graphic {display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px}
+  #little-day .ld-linear .ld-center {position:static;flex-direction:row;gap:7px}
+  #little-day .ld-linear .ld-dial {width:100%;aspect-ratio:auto}
+  #little-day .ld-bar {position:relative;height:25px;background:var(--blank);border-radius:7px;overflow:hidden}
+  #little-day .ld-bar span {height:100%;display:block;position:absolute;top:0}
+  #little-day .ld-axis {display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
+  #little-day .ld-linear #ld-breakdown {display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+  #little-day .ld-linear .ld-emptyrow {margin:0;border:0;padding:4px 0}
+  @media (hover:hover) {
+    #little-day :is(.ld-nav button,.ld-date,.ld-link,.ld-item button):hover {background:var(--bg);color:var(--main)}
+    #little-day .ld-nav :is(button,.ld-date):hover {background:var(--well)}
+    #little-day .ld-save:hover {filter:brightness(1.08)}
+    #little-day #ld-picks button:hover {border-color:var(--cat)}
+  }
+  @container (max-width:590px) {
+    #little-day .ld-head {display:grid;grid-template-columns:auto auto;row-gap:6px;padding:12px 1px 8px}
+    #little-day .ld-period {grid-row:2;grid-column:1/-1;justify-self:stretch;margin:6px 0 3px}
+    #little-day .ld-period button {flex:1}
+    #little-day .ld-panel {padding:13px 14px 16px}
+    #little-day .ld-fields {grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:10px}
+    #little-day .ld-name {grid-column:1/3}
+    #little-day .ld-row {gap:7px;min-height:36px}
+    #little-day #ld-dashboard {gap:4%;padding:7px 0 0;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+    #little-day #ld-dashboard.ld-linear {gap:9px}
+    #little-day .ld-linear #ld-breakdown {grid-template-columns:1fr}
+    #little-day .ld-item {gap:7px;grid-template-columns:96px 1fr auto 32px}
+    #little-day .ld-range {font-size:12px}
+    #little-day .ld-count {font-size:11px}
+    #little-day .ld-ico {width:25px;height:25px}
+  }
+  @container (max-width:485px) {
+    #little-day #ld-dashboard {display:flex;flex-direction:column;align-items:stretch;gap:9px}
+    #little-day .ld-dial {width:min(100%,215px)}
+    #little-day #ld-total em {font-size:26px}
+    #little-day .ld-item {grid-template-columns:1fr auto 34px;gap:3px 8px}
+    #little-day .ld-item .ld-range {grid-row:2;grid-column:1/3;color:var(--muted);padding-left:33px}
+    #little-day .ld-item button {grid-row:1/3;grid-column:3}
+    #little-day .ld-item .ld-sum {font-size:13px}
+    #little-day #ld-picks {gap:6px}
+    #little-day #ld-picks button {padding:6px 9px}
+    #little-day .ld-entry {margin-top:10px}
+    #little-day .ld-head h2 {font-size:17px;gap:6px}
+    #little-day .ld-head h2 svg {width:27px;height:27px}
+    #little-day .ld-switch button {padding:0 9px}
+    #little-day .ld-entry .ld-line {flex-wrap:wrap}
+  }
+  @container (max-width:335px) {
+    #little-day .ld-panel {padding:12px 10px}
+    #little-day .ld-fields {gap:9px 5px}
+    #little-day .ld-fields input[type=time] {padding:0 4px}
+    #little-day .ld-name {grid-column:1/-1}
+    #little-day .ld-save {grid-column:1/-1}
+    #little-day .ld-switch button {padding:0 7px}
+  }
+  @media (pointer:coarse) {
+    #little-day .ld-fields input {font-size:16px;height:44px}
+    #little-day .ld-arrow,#little-day .ld-save {height:44px}
+    #little-day #ld-picks button,#little-day .ld-link,#little-day .ld-nav button,#little-day .ld-item button,#little-day .ld-switch button,#little-day .ld-edit button {min-height:44px;min-width:44px}
+    #little-day .ld-item {grid-template-columns:1fr auto 44px}
+    #little-day .ld-item .ld-range {grid-row:2;grid-column:1/3;color:var(--muted)}
+    #little-day .ld-item button {grid-row:1/3;grid-column:3}
+    #little-day .ld-date {min-height:44px}
+  }
+  #little-day .ld-period button {font-size:14px;min-width:60px}
+  #little-day .ld-toolbar {flex-wrap:wrap;gap:4px 8px}
+  #little-day .ld-date {font-size:16px}
+  #little-day #ld-now {background:var(--bg);padding:0 10px}
+  #little-day #ld-view {margin-left:auto}
+  #little-day #ld-view.ld-new {background:var(--main);color:var(--on);padding:0 13px;min-height:34px;font-weight:550}
+  #little-day .ld-overview {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:14px 0 11px;color:var(--muted);font-size:13px}
+  #little-day #ld-recorded {display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+  #little-day #ld-recorded b {font-size:19px;color:var(--ink);font-weight:600;margin-right:3px}
+  #little-day .ld-incomplete {display:inline-flex;align-items:center;gap:6px;font-size:12px}
+  #little-day .ld-incomplete:before {content:'';display:block;width:12px;height:12px;border-radius:4px;background:var(--blank)}
+  #little-day .ld-day-row {width:100%;display:grid;grid-template-columns:75px 1fr 92px 15px;column-gap:12px;min-height:34px;padding:3px 5px;text-align:left}
+  #little-day .ld-weekday {display:flex;align-items:center;font-size:13px;justify-content:space-between;gap:6px}
+  #little-day .ld-weekday small {font-size:12px;color:var(--muted)}
+  #little-day .ld-total-day {text-align:right;font-size:13px;font-weight:500}
+  #little-day .ld-none {color:var(--muted)}
+  #little-day .ld-day-row svg {width:14px;height:14px;color:var(--muted);opacity:.7}
+  #little-day .ld-stack {width:100%;height:17px;display:flex;overflow:hidden;background:var(--blank);border-radius:5px}
+  #little-day .ld-stack i {display:block;flex:none;height:100%}
+  #little-day .ld-present {color:var(--main);font-weight:650}
+  #little-day .ld-day-row.ld-present {background:color-mix(in srgb,var(--main) 5%,var(--paper))}
+  #little-day .ld-calendar {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  #little-day .ld-calendar>span {font-size:12px;text-align:center;color:var(--muted);padding-bottom:1px}
+  #little-day .ld-cell {display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:46px;padding:6px 8px 8px;background:var(--bg);border-radius:8px}
+  #little-day .ld-cell.ld-present {background:color-mix(in srgb,var(--main) 11%,var(--paper));box-shadow:inset 0 0 0 1px var(--main)}
+  #little-day .ld-cell .ld-stack {height:7px;border-radius:2px;background:var(--edge)}
+  #little-day .ld-cell .ld-date-number {font-size:13px;display:flex;justify-content:space-between;align-items:baseline;font-weight:550}
+  #little-day .ld-cell small {color:var(--muted);font-size:11px;font-weight:400}
+  #little-day .ld-future .ld-stack {opacity:.60}
+  #little-day #ld-report {margin-top:12px;padding-bottom:12px}
+  #little-day #ld-basis {font-size:12px;color:var(--muted)}
+  #little-day #ld-groups {margin-top:10px}
+  #little-day .ld-result {display:grid;align-items:center;grid-template-columns:1.3fr repeat(2,1fr);gap:8px;min-height:39px;text-align:right;padding:5px 2px}
+  #little-day .ld-result:first-child {font-size:12px;color:var(--muted);min-height:26px;padding-top:0;border-bottom:1px solid var(--line);margin-bottom:4px}
+  #little-day .ld-result>span:first-child {display:flex;align-items:center;gap:9px;text-align:left;min-width:0;overflow-wrap:anywhere}
+  #little-day .ld-result strong {font-weight:600}
+  #little-day .ld-average {color:var(--muted)}
+  #little-day .ld-short {display:none}
+  #little-day #ld-basis:empty {display:none}
+  @media (hover:hover) {
+    #little-day :is(.ld-day-row,.ld-cell):hover {background:color-mix(in srgb,var(--main) 10%,var(--paper));color:var(--main)}
+    #little-day #ld-view.ld-new:hover {filter:brightness(1.1)}
+  }
+  @container (max-width:680px) {
+    #little-day .ld-cell .ld-date-number {justify-content:center}
+    #little-day .ld-cell small {display:none}
+  }
+  @container (max-width:590px) {
+    #little-day .ld-date {font-size:14px;padding:0 2px}
+    #little-day .ld-day-row {grid-template-columns:69px 1fr 84px 12px;column-gap:7px;padding:3px 2px}
+    #little-day .ld-cell {padding:6px}
+    #little-day .ld-result {font-size:13px;grid-template-columns:1.1fr 1fr 1fr}
+    #little-day .ld-toolbar {gap:4px}
+  }
+  @container (max-width:430px) {
+    #little-day .ld-short {display:inline}
+    #little-day .ld-long {display:none}
+    #little-day .ld-nav {width:100%;justify-content:space-between}
+    #little-day .ld-date {font-size:15px}
+    #little-day .ld-day-row {grid-template-columns:32px 1fr 72px;min-height:42px}
+    #little-day .ld-day-row svg {display:none}
+    #little-day .ld-weekday {flex-direction:column;gap:1px}
+    #little-day .ld-weekday small {font-size:11px}
+    #little-day .ld-total-day {font-size:12px}
+    #little-day .ld-calendar {gap:3px}
+    #little-day .ld-cell {padding:6px 3px}
+    #little-day #ld-report>.ld-line {flex-wrap:wrap;gap:2px 8px}
+    #little-day .ld-result {font-size:12px;gap:4px;grid-template-columns:1fr 1.24fr 1fr;padding:5px 0}
+    #little-day .ld-result>span:first-child {gap:5px}
+    #little-day #ld-recorded b {font-size:16px}
+    #little-day #ld-recorded {font-size:12px;gap:4px}
+    #little-day .ld-overview {margin:10px 0 6px}
+  }
+  @container (max-width:320px) {
+    #little-day .ld-date {font-size:13px;padding:0}
+    #little-day .ld-result .ld-ico {width:8px;height:8px;border-radius:50%;background:var(--cat)}
+    #little-day .ld-result .ld-ico svg {display:none}
+    #little-day #ld-basis {font-size:11px}
+    #little-day .ld-result {grid-template-columns:1fr 1.3fr 1fr}
+  }
+  @media (pointer:coarse) {
+    #little-day .ld-day-row,#little-day #ld-view.ld-new {min-height:44px}
+  }
+
+@media (prefers-color-scheme: dark) { #little-day {
+    --bg:#181c20;--paper:#23292e;
+    --ink:#f1f6f4;--muted:#acb9bf;
+    --line:#353e43;--edge:#475156;
+    --well:#31393f;--blank:#414b51;
+    --main:#80d8c7;--on:#102f2b;
+    --sun:#8d6025;--warn:#ffaba1;
+    --sleep:#aaa5f9;--phone:#ff9882;
+    --work:#60c6b8;--eat:#f7c370;
+    --sport:#8abaf0;--read:#b7d678;
+    --custom:#e7a4d1;--alt:#8cb5bf;
+} }
+
+:root{color-scheme:light dark;background:#f3f5f6}
+body{margin:0}
+@media(prefers-color-scheme:dark){:root{background:#181c20}}
+#little-day{border:none;border-radius:0;padding:0 24px 14px;max-width:1000px;margin:auto;-webkit-font-smoothing:antialiased}
+#little-day .ld-head{padding:20px 2px}
+#little-day .ld-panel{padding:19px 26px 23px;box-shadow:0 2px 6px rgba(35,56,54,.025)}
+#little-day .ld-entry,#little-day #ld-report{margin-top:16px}
+#little-day .ld-switch button{min-height:31px;min-width:69px}
+#little-day :is(button,input):focus-visible{outline:2px solid var(--main);outline-offset:2px}
+#little-day .ld-fields input:focus-visible{outline-offset:0}
+#little-day .ld-fields input.clock-input{font-size:17px;font-weight:520;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#little-day .ld-fields input[type=text]{height:44px}
+#little-day .ld-save,#little-day .ld-arrow{height:44px}
+#little-day .ld-dial{width:min(100%,268px)}
+#little-day #ld-total em{font-weight:620}
+#little-day .ld-day-row{min-height:37px}
+#little-day .ld-toolbar{margin-bottom:6px}
+#little-day .ld-result{min-height:42px}
+#little-day .ld-nav .ld-date{width:max-content;padding:0 8px;font-size:16px;color:var(--ink);gap:9px}
+#little-day .ld-date .dateicon{color:var(--muted);width:15px;height:15px}
+#little-day .ld-nav{gap:2px}
+#little-day .ld-switch button{font-size:14px}
+#little-day .ld-fields{gap:13px}
+#little-day #ld-picks{margin-top:16px;gap:9px}
+#little-day #ld-picks button{padding:7px 13px}
+#little-day footer{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:14px 6px 0;align-items:center}
+#little-day .local{display:flex;align-items:center;gap:7px}
+#little-day .local:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--work)}
+#little-day .tools,#little-day .date-menu{position:relative;min-width:0}
+#little-day .file-menu{font-size:13px;gap:6px;color:var(--muted);font-weight:500;padding:7px 5px 7px 9px}
+#little-day .file-menu:hover,#little-day .file-menu[aria-expanded=true]{background:var(--well);color:var(--ink)}
+#little-day .file-menu svg:last-child{width:14px}
+#little-day .data-menu,#little-day #ld-picker{position:absolute;z-index:10;top:calc(100% + 6px);padding:7px;border-radius:14px;border:1px solid var(--line);background:var(--paper);box-shadow:0 8px 36px rgba(13,36,43,.15),0 2px 5px rgba(13,36,43,.06);right:0}
+#little-day .data-menu{width:191px}
+#little-day .data-menu button{justify-content:start;width:100%;padding:9px 12px;font-size:13px;border-radius:8px}
+#little-day .data-menu button:hover,#little-day #ld-picker button:hover{background:var(--bg);color:var(--main)}
+#little-day .data-menu hr{border:0;border-top:1px solid var(--line);margin:4px}
+#little-day #ld-picker{right:auto;left:-20px;width:280px;padding:13px 14px}
+#little-day .picker-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;align-items:center}
+#little-day .picker-grid small{font-size:12px;color:var(--muted);line-height:2.2}
+#little-day .picker-nav{display:flex;align-items:center;justify-content:space-between}
+#little-day .picker-nav button{width:32px;font-size:22px}
+#little-day .picker-grid button{font-size:13px;aspect-ratio:1;border-radius:10px}
+#little-day .picker-grid .current{color:var(--main);font-weight:700;background:var(--bg)}
+#little-day #ld-picker .picker-grid button[aria-pressed=true]{color:var(--on);background:var(--main)}
+#little-day .back-today{color:var(--main);font-weight:550;font-size:13px;margin-top:10px;width:100%;height:32px}
+#little-day #ld-tip{font-size:12px;color:var(--muted);margin-top:14px}
+#little-day #ld-night{background:var(--bg);padding:10px;border-radius:8px;color:var(--muted);margin-top:10px;font-size:13px}
+#little-day #ld-night button{float:right;color:var(--main)}
+#little-day .empty{padding:8px 0 12px 5px}
+#little-day .empty h3{font-size:19px}
+#little-day .empty p{font-size:14px;color:var(--muted);line-height:1.85;margin:10px 0 17px}
+#little-day .sleep-quick{background:color-mix(in srgb,var(--sleep) 13%,var(--paper));color:color-mix(in srgb,var(--sleep) 51%,var(--ink));gap:7px;min-height:36px;padding:0 14px;font-size:13px;font-weight:550}
+#little-day .sleep-quick:hover{background:color-mix(in srgb,var(--sleep) 24%,var(--paper))}
+#little-day #ld-status,#little-day #ld-failed{margin-bottom:15px;background:var(--paper);padding:12px 18px;border-radius:14px;font-size:13px;color:var(--main);overflow-wrap:anywhere}
+#little-day #ld-status.failed,#little-day #ld-failed p{color:var(--warn)}
+#little-day #ld-failed button{padding:9px 13px;background:var(--bg);font-size:13px;margin:6px 8px 6px 0}
+#little-day:is(.unavailable,.loading) :is(.ld-panel, .tools,.ld-period){display:none}
+#little-day.saving :is(button,input){pointer-events:none}
+#little-day input{-webkit-user-select:text}
+#little-day :is(button,header,footer,label){-webkit-user-select:none;user-select:none}
+#little-day button{transition:background-color .14s ease-in-out}
+#little-day .ld-fields label{font-weight:500}
+#little-day .ld-result span,#little-day .ld-item span {overflow-wrap:anywhere;min-width:0}
+@container (max-width:665px){
+ #little-day .ld-head{display:flex;justify-content:space-between;align-items:center;padding:14px 2px}
+ #little-day .ld-period{margin:0}
+ #little-day .ld-panel{padding:14px 17px 18px}
+ #little-day .ld-switch button{min-width:55px}
+ #little-day .ld-fields{gap:10px}
+ #little-day #ld-picks{gap:6px}
+ #little-day #ld-picks button{padding:7px 10px}
+ #little-day .empty p{font-size:13px}
+}
+@media (max-height:740px){
+ #little-day .ld-head{padding:13px 2px}
+ #little-day .ld-panel{padding-top:14px;padding-bottom:15px}
+ #little-day .ld-dial{width:min(100%,224px)}
+ #little-day .ld-row{min-height:36px}
+ #little-day .ld-day-row{min-height:32px}
+ #little-day .ld-result{min-height:37px}
+}

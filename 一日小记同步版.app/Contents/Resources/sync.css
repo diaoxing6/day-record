@@ -1,0 +1,39 @@
+#little-day .tools{display:flex;align-items:center;gap:7px}
+#little-day #ld-cloud{display:inline-flex;gap:6px;padding:7px 9px;color:var(--main);font-size:13px;font-weight:550}
+#little-day #ld-cloud:hover{background:var(--well)}
+#little-day #ld-cloud svg{width:18px;height:18px}
+#little-day #ld-cloud[data-alert=true],#little-day .needs-choice{color:var(--warn)}
+#little-day #ld-cloud-note{color:var(--muted);font-size:12px;white-space:normal;text-align:right}
+#little-day .sync-box{color:var(--ink);background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:19px;width:min(calc(100% - 30px),435px);max-width:100%;max-height:80vh;max-height:80dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 46px #07182128}
+#little-day .sync-box::backdrop{background:#10272e55;backdrop-filter:blur(3px)}
+#little-day .sync-box h3{font-size:18px}
+#little-day .sync-box p{margin:10px 0;color:var(--muted);line-height:1.6;font-size:14px}
+#little-day .sync-box .ld-line button{font-size:21px;width:36px;height:36px;background:var(--bg);font-weight:400;color:var(--muted)}
+#little-day .sync-box .sync-info{display:flex;background:var(--bg);padding:12px;border-radius:11px;margin:10px 0 15px;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#little-day .sync-info b{color:var(--main);font-weight:600}
+#little-day .sync-info span{font-size:12px;color:var(--muted)}
+#little-day .sync-box ol{padding-left:21px;line-height:1.65;font-size:14px}
+#little-day .sync-box li{margin-bottom:6px}
+#little-day .sync-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:15px}
+#little-day .sync-actions button,#little-day #ld-fix{padding:10px 14px;font-size:14px;min-height:42px;color:var(--main);background:var(--bg);white-space:normal}
+#little-day .sync-actions .primary{background:var(--main);color:var(--on);font-weight:550;flex:1}
+#little-day #ld-fix{width:100%;margin:0 0 12px;background:var(--paper);border:1px solid var(--line);color:var(--warn)}
+#little-day #ld-cloud-error{color:var(--warn);overflow-wrap:anywhere}
+#little-day #ld-choices{border-top:1px solid var(--edge);margin:16px 0 0;padding-top:16px}
+#little-day .version{padding:10px 12px;border-radius:12px;margin:10px 0;background:var(--bg);overflow-wrap:anywhere}
+#little-day .version b{font-size:12px;display:block;color:var(--muted);margin-bottom:4px}
+#little-day .version div{font-size:14px;margin:4px 0}
+#little-day .version small{font-size:12px;color:var(--muted);display:block}
+#little-day #ld-choices .sync-actions button{flex:1}
+#little-day #ld-choices p{font-size:13px}
+#little-day #ld-syncbox[open]{display:block}
+@media(max-width:670px){
+ #little-day .tools{gap:0}
+ #little-day .file-menu svg:last-child{display:none}
+ #little-day .ld-switch button{min-width:48px}
+ #little-day .sync-box{padding:16px;max-height:78vh;max-height:78dvh}
+}
+#little-day .entry-options{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#little-day #ld-discard{padding:0 4px}
+#little-day .ld-entry .ld-line{flex-wrap:wrap}
+#little-day .sync-box button:disabled{opacity:.5}
